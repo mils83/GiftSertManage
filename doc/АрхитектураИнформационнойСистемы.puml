@@ -1,0 +1,44 @@
+@startuml  Архитектура системы
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+!define ICONS https://raw.githubusercontent.com/tupadr3/plantuml-icon-font-sprites/v3.0.0/icons
+!include ICONS/devicons2/apachekafka_original.puml
+!include ICONS/devicons2/apachekafka_original_wordmark.puml
+!include ICONS/devicons/database.puml
+
+title Архитектура системы
+AddElementTag("DeliveryService", $shape=EightSidedShape(), $legendText="service (eight sided) (no text, no back color)")
+
+' Системы
+System_Boundary(GСM, "Управление подарочными сертификатами (GCM)") {
+    Container_Boundary(DE_GCM, "Синхронизация данных", ""){
+             Component(RSExchange, "Обмен с RS", "")
+    }
+    Container_Boundary(ARM_M, "АРМ маркетолога", ""){
+            Component(GCIssue, "Учёт подарочных сертификатов", "")
+    }
+}
+
+
+System_Boundary(RS, "Розничные продажи (RS)") {
+    Container_Boundary(ARM_C, "АРМ кассира", ""){
+        Container(RS_R, "Реализация товаров", "")
+    } 
+    Container_Boundary(DE_RS, "Синхронизация данных", ""){
+        Container(GСMExchange, "Обмен с GСM", "")
+    } 
+}
+
+System(DataPipe, "Брокер сообщений", "", $sprite="apachekafka_original", $tags="DeliveryService")
+
+' Связи
+BiRel(RSExchange, DataPipe, "Подарочные сертификаты", API, "", $sprite="apachekafka_original_wordmark")
+BiRel(GСMExchange, DataPipe, "Подарочные сертификаты", API, "", $sprite="apachekafka_original_wordmark")
+
+
+' Расположение
+Lay_R(GCIssue, RSExchange)
+Lay_L(GСM, RS)
+Lay_R(GСM, DataPipe)
+Lay_R(RS, DataPipe)
+
+@enduml

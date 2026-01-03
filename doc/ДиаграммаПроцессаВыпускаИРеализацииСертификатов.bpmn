@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_0s1w3x4" targetNamespace="http://bpmn.io/schema/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.9.0">
+  <bpmn:collaboration id="Collaboration_19nbvaj">
+    <bpmn:participant id="Participant_1b3w8pw" name="Маркетолог(система учёта сертификатов)" processRef="Process_1bodbku" />
+    <bpmn:participant id="Participant_11wild8" name="Кассир" processRef="Process_17on3ea" />
+    <bpmn:messageFlow id="Flow_1p66g5x" sourceRef="Activity_18loeb0" targetRef="Activity_0rzrkjm" />
+    <bpmn:messageFlow id="Flow_022p1eu" sourceRef="Activity_1hat8yv" targetRef="Activity_0sv3km6" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_1bodbku">
+    <bpmn:startEvent id="Event_0n9nor9" name="Приказ на выпуск подарочных сертификатов">
+      <bpmn:outgoing>Flow_1jvoen7</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Activity_0wnr0z4" name="Выпуск подарочных сертификатов">
+      <bpmn:incoming>Flow_1jvoen7</bpmn:incoming>
+      <bpmn:outgoing>Flow_1y0jwfw</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sendTask id="Activity_18loeb0" name="Отправка информации о выпущенных сертификатах">
+      <bpmn:incoming>Flow_1y0jwfw</bpmn:incoming>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="Event_14szcyr" name="В системе зафиксирована факт реализации подарочных сертификатов">
+      <bpmn:incoming>Flow_1qh0qw2</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:receiveTask id="Activity_0sv3km6" name="Получение информации о реализованных сертификатах">
+      <bpmn:outgoing>Flow_1m9vwg6</bpmn:outgoing>
+    </bpmn:receiveTask>
+    <bpmn:serviceTask id="Activity_18hpxb4" name="Фиксация информации о реализованных сертификатах">
+      <bpmn:incoming>Flow_1m9vwg6</bpmn:incoming>
+      <bpmn:outgoing>Flow_1qh0qw2</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_1jvoen7" sourceRef="Event_0n9nor9" targetRef="Activity_0wnr0z4" />
+    <bpmn:sequenceFlow id="Flow_1y0jwfw" sourceRef="Activity_0wnr0z4" targetRef="Activity_18loeb0" />
+    <bpmn:sequenceFlow id="Flow_1qh0qw2" sourceRef="Activity_18hpxb4" targetRef="Event_14szcyr" />
+    <bpmn:sequenceFlow id="Flow_1m9vwg6" sourceRef="Activity_0sv3km6" targetRef="Activity_18hpxb4" />
+  </bpmn:process>
+  <bpmn:process id="Process_17on3ea">
+    <bpmn:userTask id="Activity_103qfob" name="Реализация подарочных сертификатов">
+      <bpmn:incoming>Flow_13gbq62</bpmn:incoming>
+      <bpmn:outgoing>Flow_06j8v5x</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Activity_0asahqm" name="Оприходование сертификатов на кассе">
+      <bpmn:incoming>Flow_057787t</bpmn:incoming>
+      <bpmn:outgoing>Flow_13gbq62</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:receiveTask id="Activity_0rzrkjm" name="Получение информации о выпущенных сертификатов">
+      <bpmn:outgoing>Flow_057787t</bpmn:outgoing>
+    </bpmn:receiveTask>
+    <bpmn:sendTask id="Activity_1hat8yv" name="Передача информации о реализации подарочных сертификатов">
+      <bpmn:incoming>Flow_06j8v5x</bpmn:incoming>
+    </bpmn:sendTask>
+    <bpmn:sequenceFlow id="Flow_13gbq62" sourceRef="Activity_0asahqm" targetRef="Activity_103qfob" />
+    <bpmn:sequenceFlow id="Flow_06j8v5x" sourceRef="Activity_103qfob" targetRef="Activity_1hat8yv" />
+    <bpmn:sequenceFlow id="Flow_057787t" sourceRef="Activity_0rzrkjm" targetRef="Activity_0asahqm" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_19nbvaj">
+      <bpmndi:BPMNShape id="Participant_1b3w8pw_di" bpmnElement="Participant_1b3w8pw" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="1460" height="250" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0n9nor9_di" bpmnElement="Event_0n9nor9">
+        <dc:Bounds x="222" y="182" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="204" y="225" width="72" height="53" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_03vbeim_di" bpmnElement="Activity_0wnr0z4">
+        <dc:Bounds x="310" y="160" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1yrab4b_di" bpmnElement="Activity_18loeb0">
+        <dc:Bounds x="480" y="160" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_14szcyr_di" bpmnElement="Event_14szcyr">
+        <dc:Bounds x="1512" y="182" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1486" y="225" width="89" height="66" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0fq56q6_di" bpmnElement="Activity_0sv3km6">
+        <dc:Bounds x="1210" y="160" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0fogpuc_di" bpmnElement="Activity_18hpxb4">
+        <dc:Bounds x="1360" y="160" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1jvoen7_di" bpmnElement="Flow_1jvoen7">
+        <di:waypoint x="258" y="200" />
+        <di:waypoint x="310" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1y0jwfw_di" bpmnElement="Flow_1y0jwfw">
+        <di:waypoint x="410" y="200" />
+        <di:waypoint x="480" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1m9vwg6_di" bpmnElement="Flow_1m9vwg6">
+        <di:waypoint x="1310" y="200" />
+        <di:waypoint x="1360" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1qh0qw2_di" bpmnElement="Flow_1qh0qw2">
+        <di:waypoint x="1460" y="200" />
+        <di:waypoint x="1512" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Participant_11wild8_di" bpmnElement="Participant_11wild8" isHorizontal="true">
+        <dc:Bounds x="160" y="330" width="1460" height="250" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_103qfob_di" bpmnElement="Activity_103qfob">
+        <dc:Bounds x="930" y="420" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0nt3da5_di" bpmnElement="Activity_0asahqm">
+        <dc:Bounds x="780" y="420" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1cxfkmt_di" bpmnElement="Activity_0rzrkjm">
+        <dc:Bounds x="630" y="420" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1kubenb_di" bpmnElement="Activity_1hat8yv">
+        <dc:Bounds x="1080" y="420" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_057787t_di" bpmnElement="Flow_057787t">
+        <di:waypoint x="730" y="460" />
+        <di:waypoint x="780" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_13gbq62_di" bpmnElement="Flow_13gbq62">
+        <di:waypoint x="880" y="460" />
+        <di:waypoint x="930" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_06j8v5x_di" bpmnElement="Flow_06j8v5x">
+        <di:waypoint x="1030" y="460" />
+        <di:waypoint x="1080" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1p66g5x_di" bpmnElement="Flow_1p66g5x">
+        <di:waypoint x="530" y="240" />
+        <di:waypoint x="530" y="450" />
+        <di:waypoint x="630" y="450" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_022p1eu_di" bpmnElement="Flow_022p1eu">
+        <di:waypoint x="1180" y="460" />
+        <di:waypoint x="1260" y="460" />
+        <di:waypoint x="1260" y="240" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
